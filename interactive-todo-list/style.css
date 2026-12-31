@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --ink: #172033;
+  --muted: #788297;
+  --line: #e8ebf2;
+  --accent: #5b61e6;
+  --accent-dark: #454bc8;
+  --surface: #ffffff;
+  --page: #f4f6fb;
+  --green: #16865d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 18px;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 10%, #e8eaff 0, transparent 32%), var(--page);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+button, input { font: inherit; }
+.app { width: min(100%, 720px); margin: 0 auto; }
+.header { text-align: center; margin-bottom: 30px; }
+.brand-mark {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  margin: 0 auto 18px; border-radius: 15px; color: white;
+  background: var(--accent); font-size: 27px; font-weight: 700;
+  box-shadow: 0 8px 20px #5b61e633;
+}
+.eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+h1 { margin: 0; font: 800 clamp(34px, 7vw, 46px)/1.1 Manrope, sans-serif; letter-spacing: -2px; }
+.subtitle { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.task-panel {
+  padding: 26px; border: 1px solid #edf0f6; border-radius: 22px;
+  background: var(--surface); box-shadow: 0 18px 55px #26365c0d;
+}
+.add-form { display: flex; gap: 10px; }
+.add-form input {
+  min-width: 0; flex: 1; padding: 15px 16px; border: 1px solid var(--line);
+  border-radius: 12px; outline: none; color: var(--ink); background: #fbfcfe;
+  transition: border-color .2s, box-shadow .2s;
+}
+.add-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #5b61e61a; }
+.add-button {
+  border: 0; border-radius: 12px; padding: 0 19px; color: white;
+  background: var(--accent); font-weight: 700; cursor: pointer; transition: background .2s, transform .2s;
+}
+.add-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.add-button span { margin-left: 5px; font-size: 19px; vertical-align: -1px; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 25px 0 14px; }
+.filters { display: flex; gap: 5px; padding: 4px; border-radius: 10px; background: #f3f5fa; }
+.filter, .clear-button { border: 0; cursor: pointer; }
+.filter { padding: 8px 13px; border-radius: 7px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 600; }
+.filter.active { color: var(--accent); background: white; box-shadow: 0 2px 8px #1a2a4a0c; }
+.clear-button { padding: 8px 0; color: var(--muted); background: transparent; font-size: 12px; }
+.clear-button:hover { color: #d14d5c; }
+.task-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.task-item {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  animation: appear .18s ease-out;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.task-check {
+  flex: 0 0 20px; width: 20px; height: 20px; margin: 0;
+  accent-color: var(--green); cursor: pointer;
+}
+.task-text { flex: 1; overflow-wrap: anywhere; font-size: 14px; }
+.task-item.done .task-text { color: #9aa2b1; text-decoration: line-through; }
+.delete-button {
+  border: 0; border-radius: 8px; padding: 7px 10px; color: #b44c5b;
+  background: #fff2f3; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.delete-button:hover { background: #ffe3e6; }
+.empty-state { padding: 32px 12px; color: var(--muted); text-align: center; font-size: 14px; }
+.task-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 17px; padding-top: 16px; border-top: 1px solid var(--line); }
+.task-footer p { margin: 0; color: var(--muted); font-size: 12px; }
+#task-count { color: var(--green); font-weight: 700; }
+.message { min-height: 16px; margin: 8px 0 0; color: #c34e5c; font-size: 12px; }
+.footer-note { margin: 20px 0 0; color: #9aa2b1; text-align: center; font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid #5b61e655; outline-offset: 2px; }
+@media (max-width: 520px) {
+  body { padding: 30px 12px; }
+  .task-panel { padding: 17px; border-radius: 17px; }
+  .add-form { flex-direction: column; }
+  .add-button { min-height: 46px; }
+  .toolbar { align-items: flex-start; flex-direction: column; }
+  .task-footer { flex-direction: column; }
+}
